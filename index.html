@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- 
+        🔗 LINKS DE CHECKOUT - ATUALIZE AQUI:
+        Procure por "https://seu-link-de-checkout-aqui.com" e substitua pelo seu link real
+        Exemplos: https://pay.kiwify.com.br/sualoja ou https://hotmart.com/...
+        
+        Links encontrados em:
+        - Linha ~586: Botão "SIM, QUERO RECUPERAR O CONTROLE AGORA!" (seção hero)
+        - Linha ~756: Botão "QUERO MEU GUIA AGORA POR R$ 37,90" (seção oferta)
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle Total - Guia Prático</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #0a0a0a 100%);
+            padding: 60px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: 0;
+            right: 0;
+            height: 600px;
+            background: radial-gradient(1000px 600px at 50% -100px, rgba(16, 185, 129, 0.25), transparent);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 24px;
+        }
+
+        .badge::before {
+            content: '✓';
+            font-size: 16px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 .line {
+            display: block;
+        }
+
+        .hero h1 .green {
+            color: #10b981;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #d1d5db;
+            margin-bottom: 32px;
+            line-height: 1.7;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 32px;
+            background: #10b981;
+            color: #0a0a0a;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px -10px rgba(16, 185, 129, 0.6);
+            margin-bottom: 16px;
+        }
+
+        .cta-button:hover {
+            background: #059669;
+            transform: translateY(-2px);
+        }
+
+        .cta-button::after {
+            content: '→';
+            font-size: 20px;
+        }
+
+        .security-note {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #9ca3af;
+            margin-left: 8px;
+        }
+
+        .security-note::before {
+            content: '🔒';
+            font-size: 16px;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            border-radius: 16px;
+            border: 1px solid #1f2937;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 32px;
+        }
+
+        /* Identifica Section */
+        .identifica {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .identifica-list {
+            list-style: none;
+        }
+
+        .identifica-list li {
+            display: flex;
+            align-items: start;
+            gap: 12px;
+            margin-bottom: 20px;
+            color: #d1d5db;
+            font-size: 16px;
+        }
+
+        .identifica-list li::before {
+            content: '?';
+            font-size: 20px;
+            color: #6b7280;
+            margin-top: 2px;
+        }
+
+        .info-box {
+            background: #1f2937;
+            border: 1px solid #374151;
+            border-radius: 16px;
+            padding: 32px;
+        }
+
+        .info-box p {
+            color: #d1d5db;
+            font-size: 16px;
+            margin-bottom: 16px;
+        }
+
+        .info-box .highlight {
+            color: #10b981;
+            font-weight: 600;
+        }
+
+        .info-box .disclaimer {
+            color: #9ca3af;
+            font-size: 14px;
+            margin-top: 16px;
+        }
+
+        /* Solução Section */
+        .solucao {
+            background: rgba(31, 41, 55, 0.4);
+            border-top: 1px solid #374151;
+            border-bottom: 1px solid #374151;
+        }
+
+        .solucao-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .solucao-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .solucao-features div {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #e5e7eb;
+            font-size: 16px;
+        }
+
+        .solucao-features div::before {
+            content: '✓';
+            color: #10b981;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .mockup-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .mockup-box {
+            aspect-ratio: 4/3;
+            background: #1f2937;
+            border: 1px solid #374151;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        /* Aprender Section */
+        .aprender {
+            background: #0a0a0a;
+        }
+
+        .chapters-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .chapter-card {
+            background: rgba(31, 41, 55, 0.4);
+            border: 1px solid #374151;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .chapter-card::before {
+            content: '✓';
+            color: #10b981;
+            font-size: 20px;
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .chapter-card p {
+            color: #d1d5db;
+            font-size: 16px;
+        }
+
+        /* Oferta Section */
+        .oferta {
+            text-align: center;
+            background: radial-gradient(800px 400px at 50% 0%, rgba(16, 185, 129, 0.15), transparent);
+        }
+
+        .oferta-subtitle {
+            color: #d1d5db;
+            font-size: 18px;
+            margin-top: 12px;
+            margin-bottom: 32px;
+        }
+
+        .pricing {
+            display: inline-flex;
+            align-items: flex-end;
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .price-old {
+            color: #6b7280;
+            text-decoration: line-through;
+            font-size: 24px;
+        }
+
+        .price-new {
+            color: #10b981;
+            font-size: 56px;
+            font-weight: 800;
+        }
+
+        .price-installment {
+            color: #9ca3af;
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+
+        .oferta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 20px 40px;
+            background: #10b981;
+            color: #0a0a0a;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 16px;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 20px 40px -20px rgba(16, 185, 129, 0.7);
+            margin-bottom: 16px;
+        }
+
+        .oferta-button:hover {
+            background: #059669;
+            transform: translateY(-2px);
+        }
+
+        .oferta-button::after {
+            content: '→';
+            font-size: 20px;
+        }
+
+        .oferta-note {
+            color: #9ca3af;
+            font-size: 14px;
+        }
+
+        /* Garantia Section */
+        .garantia {
+            background: rgba(31, 41, 55, 0.5);
+            border: 1px solid #374151;
+            border-radius: 16px;
+            padding: 48px;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .garantia-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #10b981;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .garantia-title::before {
+            content: '✓';
+            font-size: 24px;
+        }
+
+        .garantia-text {
+            color: #d1d5db;
+            font-size: 16px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* FAQ Section */
+        .faq-item {
+            background: rgba(31, 41, 55, 0.4);
+            border: 1px solid #374151;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .faq-item:hover {
+            background: rgba(31, 41, 55, 0.6);
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #e5e7eb;
+            font-weight: 500;
+            font-size: 16px;
+        }
+
+        .faq-question::after {
+            content: '→';
+            color: #6b7280;
+            font-size: 20px;
+            transition: transform 0.3s;
+        }
+
+        .faq-item[open] .faq-question::after {
+            transform: rotate(90deg);
+        }
+
+        .faq-answer {
+            color: #d1d5db;
+            margin-top: 12px;
+            font-size: 15px;
+            padding-left: 0;
+        }
+
+        .disclaimer-footer {
+            color: #6b7280;
+            font-size: 12px;
+            margin-top: 32px;
+            text-align: center;
+        }
+
+        /* Depoimentos Section */
+        .depoimentos {
+            background: rgba(31, 41, 55, 0.2);
+        }
+
+        .depoimentos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin-top: 40px;
+        }
+
+        .depoimento-card {
+            background: rgba(31, 41, 55, 0.6);
+            border: 1px solid #374151;
+            border-radius: 16px;
+            padding: 32px;
+            transition: all 0.3s;
+        }
+
+        .depoimento-card:hover {
+            background: rgba(31, 41, 55, 0.8);
+            border-color: #10b981;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.2);
+        }
+
+        .depoimento-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .depoimento-foto {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #10b981;
+        }
+
+        .depoimento-info {
+            flex: 1;
+        }
+
+        .depoimento-nome {
+            font-size: 18px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .depoimento-idade {
+            font-size: 14px;
+            color: #9ca3af;
+        }
+
+        .depoimento-texto {
+            color: #d1d5db;
+            font-size: 16px;
+            line-height: 1.7;
+            font-style: italic;
+            position: relative;
+            padding-left: 24px;
+        }
+
+        .depoimento-texto::before {
+            content: '"';
+            position: absolute;
+            left: 0;
+            top: -8px;
+            font-size: 48px;
+            color: #10b981;
+            opacity: 0.3;
+            font-family: Georgia, serif;
+        }
+
+        .depoimento-avaliacao {
+            display: flex;
+            gap: 4px;
+            margin-top: 16px;
+        }
+
+        .depoimento-avaliacao span {
+            color: #fbbf24;
+            font-size: 18px;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero-content,
+            .identifica,
+            .solucao-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .chapters-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .solucao-features {
+                grid-template-columns: 1fr;
+            }
+
+            .depoimentos-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div>
+                    <div class="badge">Guia 100% digital e discreto</div>
+                    <h1>
+                        <span class="line">DESCUBRA O MÉTODO</span>
+                        <span class="line">PRÁTICO PARA</span>
+                        <span class="line green">CONTROLAR A</span>
+                        <span class="line green">EJACULAÇÃO PRECOCE E</span>
+                        <span class="line">RECUPERAR SUA</span>
+                        <span class="line">CONFIANÇA EM 4</span>
+                        <span class="line">SEMANAS</span>
+                    </h1>
+                    <p>
+                        Um guia digital com exercícios ilustrados (<strong>Respiração, Kegel e Técnicas Mentais</strong>) para você reprogramar seu corpo e sua mente de forma prática e discreta.
+                    </p>
+                    <div>
+                        <a href="https://pay.kiwify.com.br/Pliogim" class="cta-button">SIM, QUERO RECUPERAR O CONTROLE AGORA!</a>
+                        <div class="security-note">Pagamento criptografado e acesso imediato</div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="images/EPR.png" alt="Capa do eBook Controle Total">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Identifica Section -->
+    <section class="section">
+        <div class="container">
+            <div class="identifica">
+                <div>
+                    <h2 class="section-title">Você se identifica com isso?</h2>
+                    <ul class="identifica-list">
+                        <li>Aquela sensação de frustração por saber que "aconteceu" rápido demais.</li>
+                        <li>A ansiedade que começa horas (ou dias) antes da relação.</li>
+                        <li>O medo de decepcionar sua parceira(o) e evitar o sexo.</li>
+                        <li>Sentir que perdeu o controle sobre seu próprio corpo.</li>
+                    </ul>
+                </div>
+                <div class="info-box">
+                    <p>
+                        Saiba que isso é mais comum do que você imagina. E o mais importante: <span class="highlight">tem solução prática</span>.
+                    </p>
+                    <p class="disclaimer">
+                        Aviso: os conteúdos são educativos e não substituem acompanhamento médico. Resultados variam conforme a prática e individualidade biológica.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solução Section -->
+    <section class="section solucao">
+        <div class="container">
+            <div class="solucao-content">
+                <div>
+                    <h2 class="section-title">Apresentando: O Guia "Controle Total"</h2>
+                    <p style="color: #d1d5db; font-size: 16px; margin-bottom: 24px;">
+                        Este não é um livro de teoria. É um <strong>manual prático de 20 páginas</strong> que vai direto ao ponto. Você vai aprender a treinar corpo e mente como um músculo, usando técnicas aplicadas por profissionais de fisioterapia pélvica.
+                    </p>
+                    <div class="solucao-features">
+                        <div>Exercícios ilustrados</div>
+                        <div>Acesso imediato</div>
+                        <div>Treino semanal</div>
+                        <div>Leitura objetiva</div>
+                    </div>
+                </div>
+                <div>
+                    <div class="mockup-grid">
+                        <div class="mockup-box">
+                            <img src="images/epr 1.png" alt="Mockup 1" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <span style="display: none;">Mockup 1</span>
+                        </div>
+                        <div class="mockup-box">
+                            <img src="images/epr 2.png" alt="Mockup 2" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <span style="display: none;">Mockup 2</span>
+                        </div>
+                        <div class="mockup-box">
+                            <img src="images/epr 3.png" alt="Mockup 3" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <span style="display: none;">Mockup 3</span>
+                        </div>
+                        <div class="mockup-box">
+                            <img src="images/epr 4.png" alt="Mockup 4" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <span style="display: none;">Mockup 4</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Aprender Section -->
+    <section class="section aprender">
+        <div class="container">
+            <h2 class="section-title">O que você vai aprender</h2>
+            <div class="chapters-grid">
+                <div class="chapter-card">
+                    <p><strong>Capítulo 1: O Ciclo da Ansiedade</strong> — como sua mente sabota seu corpo (e como parar).</p>
+                </div>
+                <div class="chapter-card">
+                    <p><strong>Capítulo 2: O Poder da Respiração</strong> — a técnica 4-7-8 para acalmar seu sistema nervoso na hora H.</p>
+                </div>
+                <div class="chapter-card">
+                    <p><strong>Capítulo 3: O Músculo do Controle</strong> — como localizar e treinar o Músculo PC (Kegel).</p>
+                </div>
+                <div class="chapter-card">
+                    <p><strong>Capítulo 4: O "Fluxo Kegel"</strong> — treino que combina força e velocidade para controle máximo.</p>
+                </div>
+                <div class="chapter-card">
+                    <p><strong>Capítulo 5: Técnicas de Batalha</strong> — métodos "Para-Começa" e "Aperto" (Squeeze).</p>
+                </div>
+                <div class="chapter-card">
+                    <p><strong>Capítulo 6: O Plano de Treino</strong> — cronograma de 4 semanas para resultados reais.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos Section -->
+    <section class="section depoimentos">
+        <div class="container">
+            <h2 class="section-title">O que nossos clientes estão dizendo</h2>
+            <div class="depoimentos-grid">
+                <div class="depoimento-card">
+                    <div class="depoimento-header">
+                        <img src="images/Rafael Silva.jpg" alt="Foto de Rafael" class="depoimento-foto" onerror="this.src='https://ui-avatars.com/api/?name=Rafael+Silva&background=10b981&color=fff&size=128'">
+                        <div class="depoimento-info">
+                            <div class="depoimento-nome">Rafael Silva</div>
+                            <div class="depoimento-idade">32 anos, São Paulo</div>
+                        </div>
+                    </div>
+                    <p class="depoimento-texto">
+                        Em apenas 3 semanas seguindo o guia, consegui recuperar minha confiança completamente. Os exercícios de respiração e Kegel fizeram toda a diferença. Minha parceira notou a mudança e nossa relação melhorou muito. Valeu cada centavo!
+                    </p>
+                    <div class="depoimento-avaliacao">
+                        <span>★★★★★</span>
+                    </div>
+                </div>
+
+                <div class="depoimento-card">
+                    <div class="depoimento-header">
+                        <img src="images/Lucas Oliveira.jpg" alt="Foto de Lucas" class="depoimento-foto" onerror="this.src='https://ui-avatars.com/api/?name=Lucas+Oliveira&background=10b981&color=fff&size=128'">
+                        <div class="depoimento-info">
+                            <div class="depoimento-nome">Lucas Oliveira</div>
+                            <div class="depoimento-idade">28 anos, Rio de Janeiro</div>
+                        </div>
+                    </div>
+                    <p class="depoimento-texto">
+                        Estava desesperado e quase desistindo. O guia chegou no momento certo. As técnicas são simples de seguir e os resultados apareceram rápido. Hoje me sinto no controle total da situação. Recomendo para qualquer homem que passa por isso.
+                    </p>
+                    <div class="depoimento-avaliacao">
+                        <span>★★★★★</span>
+                    </div>
+                </div>
+
+                <div class="depoimento-card">
+                    <div class="depoimento-header">
+                        <img src="images/André Costa.jpg" alt="Foto de André" class="depoimento-foto" onerror="this.src='https://ui-avatars.com/api/?name=André+Costa&background=10b981&color=fff&size=128'">
+                        <div class="depoimento-info">
+                            <div class="depoimento-nome">André Costa</div>
+                            <div class="depoimento-idade">35 anos, Belo Horizonte</div>
+                        </div>
+                    </div>
+                    <p class="depoimento-texto">
+                        O que mais me impressionou foi como o guia explica tudo de forma clara e objetiva. Não é teoria, é prática pura. Em 4 semanas seguindo o cronograma, minha ansiedade desapareceu e ganhei controle que nunca tive antes. Mudou minha vida!
+                    </p>
+                    <div class="depoimento-avaliacao">
+                        <span>★★★★★</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Oferta Section -->
+    <section class="section oferta">
+        <div class="container">
+            <h2 class="section-title">Oferta de lançamento</h2>
+            <p class="oferta-subtitle">Preço especial por tempo limitado para os primeiros compradores.</p>
+            <div class="pricing">
+                <span class="price-old">R$ 127,90</span>
+                <span class="price-new">R$ 47,90</span>
+                <span class="price-installment">ou 10x de R$ 4,79</span>
+            </div>
+            <div>
+                <a href="https://pay.kiwify.com.br/Pliogim" class="oferta-button">QUERO MEU GUIA AGORA POR R$ 47,90</a>
+            </div>
+            <p class="oferta-note">Acesso imediato por email após confirmação do pagamento.</p>
+        </div>
+    </section>
+
+    <!-- Garantia Section -->
+    <section class="section">
+        <div class="container">
+            <div class="garantia">
+                <div class="garantia-title">RISCO ZERO: 7 Dias de Garantia</div>
+                <p class="garantia-text">
+                    Se você ler o guia, aplicar os exercícios e não sentir melhora na sua confiança ou controle, basta enviar um email em até 7 dias e devolvemos 100% do seu dinheiro. Sem perguntas.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Perguntas Frequentes</h2>
+            <details class="faq-item">
+                <summary class="faq-question">A compra é discreta?</summary>
+                <p class="faq-answer">Sim. A transação aparecerá na sua fatura com um nome genérico (ex: 'KIWIFY' ou 'HOTMART') e o acesso é enviado por email.</p>
+            </details>
+            <details class="faq-item">
+                <summary class="faq-question">Em quanto tempo vejo resultado?</summary>
+                <p class="faq-answer">A consistência é a chave. Muitos homens relatam mais consciência corporal na primeira semana. Resultados significativos geralmente aparecem após 3–4 semanas de treino consistente.</p>
+            </details>
+            <details class="faq-item">
+                <summary class="faq-question">E se eu não souber fazer os exercícios?</summary>
+                <p class="faq-answer">O eBook é 100% ilustrado. Cada exercício (Kegel, Respiração) vem com imagem clara mostrando exatamente o que fazer.</p>
+            </details>
+            <p class="disclaimer-footer">
+                *Este material é educativo, não é tratamento médico e não garante resultados. Procure um profissional de saúde quando necessário.
+            </p>
+        </div>
+    </section>
+</body>
+</html>
